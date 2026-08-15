@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema mínimo sin barra de acción: la UI la dibuja Compose. -->
+    <style name="Theme.PuenteSismico" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

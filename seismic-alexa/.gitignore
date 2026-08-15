@@ -1,0 +1,21 @@
+# Secretos: el .env lleva el token del puente y el de Home Assistant.
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.apk
+*.keystore
+
+# IDEs
+.idea/
+*.iml
+.vscode/

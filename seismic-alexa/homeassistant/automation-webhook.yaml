@@ -1,0 +1,71 @@
+# Alternativa SIN el puente en Python.
+#
+# Si ya tienes Home Assistant, puedes apuntar la app Android directamente a un
+# webhook de HA y ahorrarte un servicio más. Pierdes la deduplicación, el
+# reintento y el filtro de alertas viejas que hace el puente; para una sola
+# fuente de alertas suele bastar.
+#
+# La app debe apuntar a:  http://TU-HA:8123/api/webhook/alerta-sismica-CAMBIA-ESTO
+# El webhook_id ES la credencial: hazlo largo y aleatorio, y no lo compartas.
+#
+# Pega esto en automations.yaml (o cópialo desde la UI en modo YAML).
+# Se usa la sintaxis clásica (trigger/service) porque funciona en todas las
+# versiones de Home Assistant, incluidas las actuales.
+
+- id: alerta_sismica_a_echo
+  alias: Alerta sísmica → Echo Dot
+  mode: single
+  # Si llegan dos avisos del mismo sismo con segundos de diferencia, el segundo
+  # se descarta en vez de encimarse con el anuncio en curso.
+  max_exceeded: silent
+
+  trigger:
+    - platform: webhook
+      webhook_id: alerta-sismica-CAMBIA-ESTO-POR-ALGO-LARGO
+      allowed_methods:
+        - POST
+      # Quítalo sólo si el teléfono llega desde fuera de la red local
+      # (y entonces pon HTTPS delante).
+      local_only: true
+
+  variables:
+    # El teléfono manda {"title": ..., "text": ..., "severity": ...}
+    titulo: "{{ trigger.json.title | default('') }}"
+    texto: "{{ trigger.json.text | default('') }}"
+    severidad: "{{ trigger.json.severity | default('unknown') }}"
+    encabezado: >-
+      {% if severidad == 'action' %}
+      ¡Alerta sísmica! Protégete ahora. Agáchate, cúbrete y sujétate.
+      {% else %}
+      Atención. Alerta sísmica.
+      {% endif %}
+    frase: "{{ encabezado }} {{ texto if texto else titulo }}"
+
+  action:
+    # Un anuncio a volumen 2 no despierta a nadie.
+    - service: media_player.volume_set
+      target:
+        entity_id: media_player.echo_dot
+      data:
+        volume_level: 0.7
+      continue_on_error: true
+
+    - service: notify.alexa_media
+      data:
+        message: "{{ frase }} {{ frase }}"
+        target:
+          - Echo Dot
+        data:
+          type: announce
+
+    # Respaldo: dispara también la Rutina de Alexa, por si Alexa Media Player
+    # deja de funcionar tras un cambio de login en Amazon.
+    - service: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.alerta_sismica
+      continue_on_error: true
+    - delay: "00:00:08"
+    - service: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.alerta_sismica
+      continue_on_error: true

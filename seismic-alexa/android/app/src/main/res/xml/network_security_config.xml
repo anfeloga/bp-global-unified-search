@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    El puente vive en la red local (http://192.168.x.x:8099), sin certificado
+    TLS, así que hay que permitir tráfico en claro. Es una decisión consciente:
+    durante un sismo la red local es lo único con lo que se puede contar, y el
+    tráfico no sale de casa.
+
+    Si expones el puente a internet, ponlo detrás de HTTPS (Caddy, Nginx o
+    Tailscale) y cambia esto a "false".
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

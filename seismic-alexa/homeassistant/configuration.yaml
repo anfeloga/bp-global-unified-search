@@ -1,0 +1,30 @@
+# Fragmento para configuration.yaml de Home Assistant.
+#
+# Sólo hace falta si vas a usar el anunciador de Rutina (el respaldo oficial).
+# Para el anuncio hablado con Alexa Media Player no se necesita nada de esto.
+
+input_boolean:
+  alerta_sismica:
+    name: Alerta sísmica
+    icon: mdi:pulse
+    # Este interruptor es el "timbre" que ve Alexa. Se expone a Alexa (vía Nabu
+    # Casa o emulated_hue) y en la app Alexa se crea una Rutina:
+    #
+    #   Cuando:  "Alerta sísmica" se enciende
+    #   Acción:  Alexa dice → "¡Alerta sísmica! Protégete. Agáchate, cúbrete
+    #                          y sujétate."
+    #
+    # El texto es fijo (Alexa no acepta texto variable en Rutinas), pero no
+    # depende de credenciales no oficiales de Amazon.
+
+# Si usas Nabu Casa, expón la entidad desde Ajustes > Home Assistant Cloud > Alexa.
+# Si no, con emulated_hue basta para que Alexa la descubra como un enchufe:
+#
+# emulated_hue:
+#   host_ip: 192.168.1.50
+#   listen_port: 80
+#   expose_by_default: false
+#   entities:
+#     input_boolean.alerta_sismica:
+#       name: "Alerta sismica"
+#       hidden: false
