@@ -2,11 +2,25 @@
 
 Si no quieres instalar Android Studio para generar el APK, cualquiera de estas
 dos apps hace el mismo trabajo que `SeismicListenerService`: leer la
-notificación sísmica y mandar un POST al puente.
+notificación sísmica y mandar un POST.
 
-Es la ruta más rápida para tener algo funcionando hoy. La app propia gana en dos
-cosas: no depende de un producto de terceros y clasifica el nivel de la alerta
-(`action` / `aware`) antes de enviarla.
+La app propia gana en dos cosas: no depende de un producto de terceros y
+clasifica el nivel de la alerta (`action` / `aware`) antes de enviarla.
+
+## ¿Tienes dónde correr el puente?
+
+MacroDroid y Tasker sólo cubren el lado del teléfono. Hace falta algo al otro
+extremo que convierta la petición HTTP en voz — **la app de Alexa no sirve para
+eso: es un control remoto, no un servidor**, y las Rutinas de Alexa no tienen
+disparador por HTTP.
+
+- **Sin servidor ni Home Assistant** → **[MacroDroid + Voice
+  Monkey](macrodroid-voicemonkey.md)**. Dos servicios gratuitos hacen de
+  receptor. Es la ruta más corta y la que incluye los ajustes específicos de
+  Xiaomi/HyperOS.
+- **Con Raspberry Pi, NAS o Home Assistant siempre encendidos** → sigue en esta
+  página: el puente de `bridge/` aporta deduplicación, reintentos y no depender
+  de la cuota de un tercero.
 
 ---
 

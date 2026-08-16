@@ -76,6 +76,10 @@ segundo sigue funcionando cuando Amazon rompe el primero.
 | **Rutina de Alexa** (`routine`) | ❌ Texto fijo, escrito en la Rutina | ✅ Soportado oficialmente por Amazon | Home Assistant + un dispositivo virtual expuesto a Alexa |
 | **Notify Me** (`notifyme`) | ❌ Ni siquiera lee el mensaje | ✅ Estable | Sólo la Skill gratuita |
 
+¿Sin Home Assistant ni servidor? Hay una cuarta vía que no usa este puente:
+**MacroDroid + Voice Monkey**, con un timbre virtual de respaldo. Está en
+[`no-code/macrodroid-voicemonkey.md`](no-code/macrodroid-voicemonkey.md).
+
 Sobre **Notify Me**: no anuncia nada. Enciende el aro amarillo y dice "tienes una
 notificación nueva"; el texto sólo se escucha si le preguntas. Para un sismo eso
 llega tarde. Está incluido como último respaldo, no como opción principal.
